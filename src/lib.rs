@@ -54,7 +54,8 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
 
     if RX.is_match(s) {
         for m in RX.captures_iter(s) {
-            output = parse_interwiki(&m[1], inter_map)
+            let item = parse_interwiki(&m[1], inter_map);
+            output = s.replace(&m[1], &item);
         }
     }
     
