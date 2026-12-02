@@ -48,7 +48,7 @@ fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
     link
 }
 
-pub fn parse(s: &mut str, inter_map: &HashMap<String, String>) -> String {
+pub fn parse(s: &mut str, inter_map: &HashMap<String, String>) {
     static RX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[.*\]\]").unwrap());
     let mut output = String::default();
 
@@ -58,8 +58,6 @@ pub fn parse(s: &mut str, inter_map: &HashMap<String, String>) -> String {
             output = s.replace(&m[1], &item);
         }
     }
-    
-    output
 }
 
 #[cfg(test)]
