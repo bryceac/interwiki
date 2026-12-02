@@ -2,20 +2,40 @@ use std::{collections::HashMap, sync::LazyLock};
 
 use regex::Regex;
 
-pub fn parse_interwiki(s: &str, keys: HashMap<String, String>) -> (String, String, String) {
+pub fn parse_interwiki(s: &str, inter_map: HashMap<String, String>) -> String {
     static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*)\]\]").unwrap());
+    let mut link = String::default();
 
     if let Some(captures) = REGX.captures(s) {
-        let link = format!("{}{}", captures["site"].to_owned(), captures["page"].to_owned());
+        let details: Vec<String> = captures[1].split(":")
+        .map(|s| s.to_owned())
+        .collect();
 
-        if !captures["link_text"].to_owned().is_empty() {
-            (s.to_owned(), link, captures["link_text"].to_owned())
-        } else {
-            (s.to_owned(), link, captures["page"].to_owned())
+        let last_item: String = details.last().unwrap().to_owned();
+
+        let page: Vec<String> = last_item.split("|")
+        .map(|s| s.trim().to_owned())
+        .collect();
+
+        let site = details[1].clone();
+        let mut base = String::default();
+
+        for key in inter_map.keys() {
+            if site == *key {
+                let url = inter_map.get(key).unwrap();
+                base.push_str(url);
+                break;
+            }
         }
-    } else {
-        (s.to_owned(), String::default(), String::default())
+
+        link = if page.len() > 1 {
+            format!("<a href=\"{}{}\">{}</a>", base, page[0].replace(" ", "_"), page[1])
+        } else {
+            format!("<a href=\"{}{}\">{}</a>", base, page[0].replace(" ", "_"), page[0])
+        };
     }
+
+    link
 }
 
 #[cfg(test)]
