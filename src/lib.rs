@@ -2,49 +2,44 @@ use std::{collections::HashMap, format, println, sync::LazyLock};
 
 use regex::Regex;
 
-static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*)\]\]").unwrap());
+static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*?)\]\]").unwrap());
 
 fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
     let mut link = String::default();
 
-    if let Some(captures) = REGX.captures(s) {
-        let details: Vec<String> = captures[1].split(":")
-        .map(|s| s.to_owned())
-        .collect();
+    let contents: Vec<String> = s.split(":")
+    .map(|field| field.to_owned())
+    .collect();
 
-        let last_item: String = details.last().unwrap().to_owned();
+    let site = contents[0].clone();
+    let page: Vec<String> = contents.last().unwrap().split("|")
+    .map(|p| p.trim().to_owned())
+    .collect();
 
-        let page: Vec<String> = last_item.split("|")
-        .map(|s| s.trim().to_owned())
-        .collect();
+    let lang_code = if contents.len() == 3 {
+        Some(contents[1].clone())
+    } else {
+        None
+    };
 
-        let site = details[0].clone();
-        let lang_code = if details.len() == 3 {
-            Some(details[1].clone())
-        } else {
-            None
-        };
-
-        for key in inter_map.keys() {
-            if site == *key {
-                let url = inter_map.get(key).unwrap().to_owned();
-                link = url;
-                break;
-            }
+    for key in inter_map.keys() {
+        if site == *key {
+            let url = inter_map.get(key).unwrap().to_owned();
+            link = url;
+            break;
         }
-
-        if let Some(lang_code) = lang_code {
-            link = link.replace("{lang}", &lang_code);
-        }
-
-        link = link.replace("{query}", &page[0].replace(" ", "_"));
-        link = if page.len() > 1 {
-            format!("<a href=\"{}\">{}</a>", link, page[1])
-        } else {
-            format!("<a href=\"{}\">{}</a>", link, page[0])
-        };
-
     }
+
+    if let Some(lang_code) = lang_code {
+        link = link.replace("{lang}", &lang_code);
+    }
+
+    link = link.replace("{query}", &page[0].replace(" ", "_"));
+    link = if page.len() > 1 {
+        format!("<a href=\"{}\">{}</a>", link, page[1])
+    } else {
+        format!("<a href=\"{}\">{}</a>", link, page[0])
+    };
 
     link
 }
@@ -54,6 +49,7 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
 
     if REGX.is_match(s) {
         for m in REGX.captures(s).iter() {
+            println!("{}", m[1].to_string());
             let item = parse_interwiki(&m[1], inter_map);
             output = if output.is_empty() {
                 s.replace(&m[1], &item)
@@ -77,7 +73,7 @@ use super::*;
         let mut legend = HashMap::new();
         legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/{query}".to_owned());
 
-        assert_eq!(parse_interwiki("[[dcw:Volume 27]]", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">Volume 27</a>")
+        assert_eq!(parse_interwiki("dcw:Volume 27", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">Volume 27</a>")
     }
 
     #[test]
@@ -85,7 +81,7 @@ use super::*;
         let mut legend = HashMap::new();
         legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/{query}".to_owned());
 
-        assert_eq!(parse_interwiki("[[dcw:Volume 27 | volume 27]]", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">volume 27</a>")
+        assert_eq!(parse_interwiki("dcw:Volume 27 | volume 27", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">volume 27</a>")
     }
 
     #[test]
@@ -93,7 +89,7 @@ use super::*;
         let mut legend = HashMap::new();
         legend.insert("w".to_string(), "https://{lang}.wikipedia.org/wiki/{query}".to_string());
 
-        assert_eq!(parse_interwiki("[[w:en:Car]]", &legend), "<a href=\"https://en.wikipedia.org/wiki/Car\">Car</a>")
+        assert_eq!(parse_interwiki("w:en:Car", &legend), "<a href=\"https://en.wikipedia.org/wiki/Car\">Car</a>")
     }
 
     #[test]
