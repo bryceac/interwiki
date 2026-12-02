@@ -1,4 +1,4 @@
-use std::{collections::HashMap, format, sync::LazyLock};
+use std::{collections::HashMap, format, println, sync::LazyLock};
 
 use regex::Regex;
 
@@ -53,7 +53,7 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
     let mut output = String::default();
 
     if REGX.is_match(s) {
-        for m in REGX.captures_iter(s) {
+        for m in REGX.captures(s).iter() {
             let item = parse_interwiki(&m[1], inter_map);
             output = if output.is_empty() {
                 s.replace(&m[1], &item)
