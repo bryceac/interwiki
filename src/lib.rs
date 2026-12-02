@@ -49,10 +49,10 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
 
     if REGX.is_match(s) {
         for m in REGX.captures(s).iter() {
-            println!("{}", m[1].to_string());
+            println!("{}", m[0].to_string());
             let item = parse_interwiki(&m[1], inter_map);
             output = if output.is_empty() {
-                s.replace(&m[1], &item)
+                s.replace(&m[0], &item)
             } else {
                 output.replace(&m[1], &item)
             };
