@@ -6,5 +6,5 @@ edition = "2024"
 [dependencies]
 regex = "1.13.2"
 
-[dev-dependenices]
+[dev-dependencies]
 pretty_assertions = "1.4.1"
