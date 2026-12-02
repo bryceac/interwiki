@@ -1,4 +1,4 @@
-use std::{collections::HashMap, sync::LazyLock};
+use std::{collections::HashMap, format, sync::LazyLock};
 
 use regex::Regex;
 
@@ -18,21 +18,31 @@ pub fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
         .collect();
 
         let site = details[0].clone();
-        let mut base = String::default();
+        let lang_code = if details.len() == 3 {
+            Some(details[1].clone())
+        } else {
+            None
+        };
 
         for key in inter_map.keys() {
             if site == *key {
-                let url = inter_map.get(key).unwrap();
-                base.push_str(url);
+                let url = inter_map.get(key).unwrap().to_owned();
+                link = url;
                 break;
             }
         }
 
+        if let Some(lang_code) = lang_code {
+            link = link.replace("{lang}", &lang_code);
+        }
+
+        link = link.replace("{query}", &page[0].replace(" ", "_"));
         link = if page.len() > 1 {
-            format!("<a href=\"{}{}\">{}</a>", base, page[0].replace(" ", "_"), page[1])
+            format!("<a href=\"{}\">{}</a>", link, page[1])
         } else {
-            format!("<a href=\"{}{}\">{}</a>", base, page[0].replace(" ", "_"), page[0])
+            format!("<a href=\"{}\">{}</a>", link, page[0])
         };
+
     }
 
     link
