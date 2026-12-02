@@ -2,7 +2,7 @@ use std::{collections::HashMap, format, sync::LazyLock};
 
 use regex::Regex;
 
-pub fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
+fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
     static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*)\]\]").unwrap());
     let mut link = String::default();
 
