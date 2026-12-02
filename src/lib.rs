@@ -2,7 +2,7 @@ use std::{collections::HashMap, sync::LazyLock};
 
 use regex::Regex;
 
-pub fn parse_interwiki(s: &str, inter_map: HashMap<String, String>) -> String {
+pub fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
     static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*)\]\]").unwrap());
     let mut link = String::default();
 
@@ -40,5 +40,15 @@ pub fn parse_interwiki(s: &str, inter_map: HashMap<String, String>) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use std::assert_eq;
+
+use super::*;
+
+    #[test]
+    fn link_parses_correctly() {
+        let mut legend = HashMap::new();
+        legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/".to_owned());
+
+        assert_eq!(parse_interwiki("[[dcw:Volume 27]]", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">Volume 27</a>")
+    }
 }
