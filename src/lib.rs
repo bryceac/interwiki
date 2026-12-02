@@ -2,8 +2,9 @@ use std::{collections::HashMap, format, sync::LazyLock};
 
 use regex::Regex;
 
+static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*)\]\]").unwrap());
+
 fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
-    static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*)\]\]").unwrap());
     let mut link = String::default();
 
     if let Some(captures) = REGX.captures(s) {
@@ -49,11 +50,10 @@ fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
 }
 
 pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
-    static RX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[.*\]\]").unwrap());
     let mut output = String::default();
 
-    if RX.is_match(s) {
-        for m in RX.captures_iter(s) {
+    if REGX.is_match(s) {
+        for m in REGX.captures_iter(s) {
             let item = parse_interwiki(&m[1], inter_map);
             output = if output.is_empty() {
                 s.replace(&m[1], &item)
