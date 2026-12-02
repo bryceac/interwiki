@@ -54,7 +54,7 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
             output = if output.is_empty() {
                 s.replace(&m[0], &item)
             } else {
-                output.replace(&m[1], &item)
+                output.replace(&m[0], &item)
             };
         }
     }
