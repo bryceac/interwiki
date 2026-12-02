@@ -17,7 +17,7 @@ pub fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
         .map(|s| s.trim().to_owned())
         .collect();
 
-        let site = details[1].clone();
+        let site = details[0].clone();
         let mut base = String::default();
 
         for key in inter_map.keys() {
@@ -50,5 +50,13 @@ use super::*;
         legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/".to_owned());
 
         assert_eq!(parse_interwiki("[[dcw:Volume 27]]", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">Volume 27</a>")
+    }
+
+    #[test]
+    fn link_with_different_text_parses_correctly() {
+        let mut legend = HashMap::new();
+        legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/".to_owned());
+
+        assert_eq!(parse_interwiki("[[dcw:Volume 27 | volume 27]]", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">volume 27</a>")
     }
 }
