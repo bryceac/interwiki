@@ -57,7 +57,7 @@ use super::*;
     #[test]
     fn link_parses_correctly() {
         let mut legend = HashMap::new();
-        legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/".to_owned());
+        legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/{query}".to_owned());
 
         assert_eq!(parse_interwiki("[[dcw:Volume 27]]", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">Volume 27</a>")
     }
@@ -65,7 +65,7 @@ use super::*;
     #[test]
     fn link_with_different_text_parses_correctly() {
         let mut legend = HashMap::new();
-        legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/".to_owned());
+        legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/{query}".to_owned());
 
         assert_eq!(parse_interwiki("[[dcw:Volume 27 | volume 27]]", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">volume 27</a>")
     }
