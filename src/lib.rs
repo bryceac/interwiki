@@ -5,7 +5,7 @@ use regex::Regex;
 static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*?)\]\]").unwrap());
 
 /**
- * grabs data pertaining to interwiki syntax. This 
+ * grabs data pertaining to interwiki syntax.
  * */
 fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
     let mut link = String::default();
