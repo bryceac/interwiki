@@ -64,9 +64,8 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
 
 #[cfg(test)]
 mod tests {
-    use std::assert_eq;
-
-use super::*;
+    use super::*;
+    use pretty_assertions::assert_eq;
 
     #[test]
     fn link_parses_correctly() {
