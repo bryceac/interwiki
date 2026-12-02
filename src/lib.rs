@@ -3,7 +3,7 @@ use std::{collections::HashMap, sync::LazyLock};
 use regex::Regex;
 
 pub fn parse_interwiki(s: &str, keys: HashMap<String, String>) -> (String, String, String) {
-    static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(?<site>\w*):(?<page>\w*)\s?|\s?(?<link_text>\w*)?\]\]").unwrap());
+    static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*)\]\]").unwrap());
 
     if let Some(captures) = REGX.captures(s) {
         let link = format!("{}{}", captures["site"].to_owned(), captures["page"].to_owned());
