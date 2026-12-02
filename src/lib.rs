@@ -48,16 +48,22 @@ fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
     link
 }
 
-pub fn parse(s: &mut str, inter_map: &HashMap<String, String>) {
+pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
     static RX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[.*\]\]").unwrap());
     let mut output = String::default();
 
     if RX.is_match(s) {
         for m in RX.captures_iter(s) {
             let item = parse_interwiki(&m[1], inter_map);
-            output = s.replace(&m[1], &item);
+            output = if output.is_empty() {
+                s.replace(&m[1], &item)
+            } else {
+                output.replace(&m[1], &item)
+            };
         }
     }
+
+    output
 }
 
 #[cfg(test)]
