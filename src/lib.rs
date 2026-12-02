@@ -69,4 +69,12 @@ use super::*;
 
         assert_eq!(parse_interwiki("[[dcw:Volume 27 | volume 27]]", &legend), "<a href=\"https://detectiveconanworld.com/wiki/Volume_27\">volume 27</a>")
     }
+
+    #[test]
+    fn link_with_lang_code_parses_correctly() {
+        let mut legend = HashMap::new();
+        legend.insert("w".to_string(), "https://{lang}.wikipedia.org/wiki/{query}".to_string());
+
+        assert_eq!(parse_interwiki("[[w:en:Car]]", &legend), "<a href=\"https://en.wikipedia.org/wiki/Car\">Car</a>")
+    }
 }
