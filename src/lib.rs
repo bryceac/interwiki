@@ -4,6 +4,9 @@ use regex::Regex;
 
 static REGX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[\[(.*?)\]\]").unwrap());
 
+/**
+ * grabs data pertaining to interwiki syntax. This 
+ * */
 fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
     let mut link = String::default();
 
@@ -16,7 +19,7 @@ fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
     .map(|p| p.trim().to_owned())
     .collect();
 
-    let lang_code = if contents.len() == 3 {
+    let lang_code = if contents.len() > 2 {
         Some(contents[1].clone())
     } else {
         None
@@ -44,6 +47,9 @@ fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
     link
 }
 
+/**
+ * parses a given string and converts interwiki links into real links.
+ */
 pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
     let mut output = String::default();
 
