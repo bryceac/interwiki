@@ -1,7 +1,13 @@
 [package]
 name = "interwiki"
 version = "0.1.0"
+authors = ["Bryce Campbell <tonyhawk2100@gmail.com>"]
 edition = "2024"
+license = "MIT"
+description = "library that allows parsing interwiki links."
+repository = "https://github.com/bryceac/interwiki"
+readme = "README.md"
+keywords = ["interwiki", "links"]
 
 [dependencies]
 regex = "1.13.2"
