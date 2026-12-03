@@ -1,6 +1,6 @@
 # interwiki
 
-**Version:** 0.1.2
+**Version:** 0.1.3
 
 **Author:** Bryce Campbell
 
@@ -31,6 +31,11 @@ This project has been tested on Pop! OS 24.04, which is equivalent to Ubuntu 24.
   <dd>
     <p>deal with warnings</p>p> 
     <p>Released 12/2/2026 5:56 P.M. Pacific</p>
+  </dd>
+  <dt style="font-weight:bold">0.1.3</dt>
+  <dd>
+    <p>deal with bug that causes issues with rendering.</p>p> 
+    <p>Released 12/2/2026 8:58 P.M. Pacific</p>
   </dd>
 </dl>
 
