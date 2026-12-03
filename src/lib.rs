@@ -62,6 +62,8 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
                 output.replace(&m[0], &item)
             };
         }
+    } else {
+        output = s.to_owned();
     }
 
     output
