@@ -1,6 +1,6 @@
 [package]
 name = "interwiki"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Bryce Campbell <tonyhawk2100@gmail.com>"]
 edition = "2024"
 license = "MIT"
