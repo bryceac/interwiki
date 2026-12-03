@@ -1,4 +1,4 @@
-use std::{collections::HashMap, format, println, sync::LazyLock};
+use std::{collections::HashMap, format, sync::LazyLock};
 
 use regex::Regex;
 
