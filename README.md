@@ -19,12 +19,12 @@ This project has been tested on Pop! OS 24.04, which is equivalent to Ubuntu 24.
 <dl>
   <dt style="font-weight:bold">0.1</dt>
   <dd>
-    <p>Initial release.</p>p> 
-    <p>Released 12/2/2026</p>
+    <p>Initial release.</p>
+    <p>Released 12/2/202
   </dd>
   <dt style="font-weight:bold">0.1.1</dt>
   <dd>
-    <p>remove forgotten debug print statement.</p>p> 
+    <p>remove forgotten debug print statement.</p>
     <p>Released 12/2/2026 5:51 P.M. Pacific</p>
   </dd>
   <dt style="font-weight:bold">0.1.2</dt>
@@ -82,7 +82,7 @@ using this crate is as simple as doing something like the following:
 
 <pre>
   let mut legend: HashMap<String, String> = HashMap::new();
-  legend.insert("w", "https://{lang}.wikipedia.org/wiki/{query}");
+  legend.insert("w".to_owned(), "https://{lang}.wikipedia.org/wiki/{query}".to_owned());
   let car_article = "[[w:en:Car]]"
   let content = interwiki::parser(car_article, &legend);
 
