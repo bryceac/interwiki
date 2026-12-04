@@ -103,7 +103,7 @@ However, if you want to have different text for your link text, you can specify 
   [[w:en:Car | Ford]]
 </pre>
 
-It doesn't matter if there are spaces like there are seen above or not, as unnecessary white space is remove while the link is being created.
+It doesn't matter if there are spaces like there are seen above or not, as unnecessary white space is removed while the link is being created.
 
 in the example seen, **Ford** will become the link text instead of **Car**.
 
