@@ -57,7 +57,7 @@ This project has been tested on Pop! OS 24.04, which is equivalent to Ubuntu 24.
   </li>
   <li>
     <dl>
-    <dt style="font-weight:bold">are there any prefixes included out of the box?</dt>
+    <dt style="font-weight:bold">Are there any prefixes included out of the box?</dt>
     <dd>
       <p>While many other plugins that implement this kind of capability do include prefixes, this does not, as the intention is for the user of this crate to specify those themselves.</p>
       <p>However, things are very flexible, in terms of how prefixes are specified, as this crate exposes only one function that expects to be given a hash map with the prefixes.</p>
