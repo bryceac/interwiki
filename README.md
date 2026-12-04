@@ -34,7 +34,7 @@ This project has been tested on Pop! OS 24.04, which is equivalent to Ubuntu 24.
   </dd>
   <dt style="font-weight:bold">0.1.3</dt>
   <dd>
-    <p>deal with bug that causes issues with rendering.</p>p> 
+    <p>deal with bug that causes issues with rendering.</p>
     <p>Released 12/2/2026 8:58 P.M. Pacific</p>
   </dd>
 </dl>
@@ -56,6 +56,7 @@ This project has been tested on Pop! OS 24.04, which is equivalent to Ubuntu 24.
     </dl>
   </li>
   <li>
+    <dl>
     <dt style="font-weight:bold">are there any prefixes included out of the box?</dt>
     <dd>
       <p>While many other plugins that implement this kind of capability do include prefixes, this does not, as the intention is for the user of this crate to specify those themselves.</p>
@@ -63,6 +64,7 @@ This project has been tested on Pop! OS 24.04, which is equivalent to Ubuntu 24.
       <p>As long as the prefix is set as the key and a URL template is specified as the value, things should work as expected. 
         You are free to determine whether the keys are loaded from a file or hard coded into your program.</p>
     </dd>
+    </dl>
   </li>
 </ol>
 
