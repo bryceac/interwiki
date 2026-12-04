@@ -25,12 +25,16 @@ fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
         None
     };
 
-    for key in inter_map.keys() {
+    /* for key in inter_map.keys() {
         if site == *key {
             let url = inter_map.get(key).unwrap().to_owned();
             link = url;
             break;
         }
+    } */
+
+    if let url = inter_map.get(&site) {
+        link = url.get_owned();
     }
 
     if let Some(lang_code) = lang_code {
