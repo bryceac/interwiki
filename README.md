@@ -1,6 +1,6 @@
 # interwiki
 
-**Version:** 0.1.4
+**Version:** 0.1.5
 
 **Author:** Bryce Campbell
 
@@ -41,6 +41,11 @@ This project has been tested on Pop! OS 24.04, which is equivalent to Ubuntu 24.
   <dd>
     <p>reduce amount of code and fix bug that crops up when prefix has not been defined.</p>
     <p>Released 12/4/2026</p>
+  </dd>
+  <dt style="font-weight:bold">0.1.5</dt>
+  <dd>
+    <p>clean up code</p>
+    <p>Released 12/4/2026 9:45 P.M. Pacific</p>
   </dd>
 </dl>
 
