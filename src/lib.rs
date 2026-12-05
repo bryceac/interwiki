@@ -33,8 +33,8 @@ fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
         }
     } */
 
-    if let url = inter_map.get(&site) {
-        link = url.get_owned();
+    if let Some(url) = inter_map.get(&site) {
+        link = url.to_owned();
     }
 
     if let Some(lang_code) = lang_code {
@@ -66,11 +66,11 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
                 output.replace(&m[0], &item)
             }; */
 
-            output = match (output, item) {
+            output = match (output.clone(), item) {
                 (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
                 (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[0], &link),
-                (current, link) if !current.is_empty() && link.is_empty() => {}
-            }
+                _ => output.clone()
+            };
         }
     } else {
         output = s.to_owned();
