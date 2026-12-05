@@ -115,7 +115,7 @@ mod tests {
         legend.insert("dcw".to_owned(), "https://detectiveconanworld.com/wiki/{query}".to_owned());
 
         let input = "Fred got a [[w:en:Car]] in [[dcw:Volume 27]]";
-        let expected = "Fred got a <a href=\"https://en.wikipedia.org/wiki/Car\">Car</a> in <a href=\"https://detectiveconanworld.com/wiki/Volume_27\">Volume 27</a>";
+        let expected = "Fred got a <a href=\"https://en.wikipedia.org/wiki/Car\">Car</a> in <a href=\"https://detectiveconanworld.com/wiki/Volume_27\">Volume 27</a> and [[sahara:Love | loved it]]";
 
         assert_eq!(parse(input, &legend), expected.to_owned())
     }
