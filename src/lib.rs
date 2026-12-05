@@ -37,16 +37,18 @@ fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
         link = url.to_owned();
     }
 
-    if let Some(lang_code) = lang_code {
-        link = link.replace("{lang}", &lang_code);
-    }
+    if !link.is_empty() {
+        if let Some(lang_code) = lang_code {
+            link = link.replace("{lang}", &lang_code);
+        }
 
-    link = link.replace("{query}", &page[0].replace(" ", "_"));
-    link = if page.len() > 1 {
-        format!("<a href=\"{}\">{}</a>", link, page[1])
-    } else {
-        format!("<a href=\"{}\">{}</a>", link, page[0])
-    };
+        link = link.replace("{query}", &page[0].replace(" ", "_"));
+        link = if page.len() > 1 {
+            format!("<a href=\"{}\">{}</a>", link, page[1])
+        } else {
+            format!("<a href=\"{}\">{}</a>", link, page[0])
+        };
+    }
 
     link
 }
