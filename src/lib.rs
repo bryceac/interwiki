@@ -25,14 +25,6 @@ fn parse_interwiki(s: &str, inter_map: &HashMap<String, String>) -> String {
         None
     };
 
-    /* for key in inter_map.keys() {
-        if site == *key {
-            let url = inter_map.get(key).unwrap().to_owned();
-            link = url;
-            break;
-        }
-    } */
-
     if let Some(url) = inter_map.get(&site) {
         link = url.to_owned();
     }
@@ -62,11 +54,6 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
     if REGX.is_match(s) {
         for m in REGX.captures_iter(s) {
             let item = parse_interwiki(&m[1], inter_map);
-            /* output = if output.is_empty() && !item.is_empty() {
-                s.replace(&m[0], &item)
-            } else if {
-                output.replace(&m[0], &item)
-            }; */
 
             output = match (output.clone(), item) {
                 (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
