@@ -69,7 +69,7 @@ pub fn parse(s: &str, inter_map: &HashMap<String, String>) -> String {
             output = match (output.clone(), item) {
                 (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
                 (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[0], &link),
-                _ => output.clone()
+                _ => s.to_owned()
             };
         }
     } else {
